@@ -1,0 +1,9 @@
+local-server/data/
+local-server/*.log
+extension/_metadata/
+_inspect_jiangyang/
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

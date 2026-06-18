@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Temu Data Collector MVP",
+  "version": "0.1.0",
+  "description": "Read-only MVP collector for Temu seller backend data.",
+  "permissions": [
+    "activeTab",
+    "cookies",
+    "declarativeNetRequestWithHostAccess",
+    "downloads",
+    "scripting",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://seller.kuajingmaihuo.com/*",
+    "https://agentseller.temu.com/*",
+    "https://agentseller-us.temu.com/*",
+    "https://agentseller-eu.temu.com/*",
+    "https://ads.temu.com/*",
+    "http://127.0.0.1:*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Temu Data Collector MVP",
+    "default_popup": "popup.html"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "temu_request_headers",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 390px;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+main {
+  padding: 14px;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.header-actions {
+  display: grid;
+  gap: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #d8e0ea;
+  border-left: 4px solid #94a3b8;
+  border-radius: 8px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+.sales-panel {
+  border-left-color: #2563eb;
+}
+
+.activity-panel {
+  border-left-color: #059669;
+}
+
+.product-listing-panel {
+  border-left-color: #0891b2;
+}
+
+.traffic-panel {
+  border-left-color: #7c3aed;
+}
+
+.store-panel {
+  border-left-color: #ea580c;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+
+input,
+button,
+textarea {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #c9d2dc;
+  border-radius: 6px;
+  padding: 7px 8px;
+  background: #fff;
+}
+
+textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.row label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.row input {
+  width: auto;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 10px;
+  color: #fff;
+  background: #2563eb;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+button.secondary {
+  padding: 8px 10px;
+  background: #475569;
+  white-space: nowrap;
+}
+
+button.sales {
+  background: #2563eb;
+}
+
+button.sales.strong {
+  background: #1d4ed8;
+}
+
+button.activity.range {
+  background: #0f766e;
+}
+
+button.activity.daily {
+  background: #059669;
+}
+
+button.listing.captured {
+  background: #0e7490;
+}
+
+button.listing.collect {
+  background: #0891b2;
+}
+
+button.listing.strong {
+  background: #0e7490;
+}
+
+button.traffic.list {
+  background: #7c3aed;
+}
+
+button.traffic.detail {
+  background: #6d28d9;
+}
+
+button.store.captured {
+  background: #9a3412;
+}
+
+button.store.collect {
+  background: #ea580c;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+pre {
+  min-height: 72px;
+  max-height: 230px;
+  overflow: auto;
+  margin: 0;
+  border: 1px solid #d8dee6;
+  border-radius: 6px;
+  padding: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #fff;
+  font-size: 12px;
+}

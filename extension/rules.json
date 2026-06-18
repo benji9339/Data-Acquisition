@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller.temu.com/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller.temu.com/",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-us.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-us.temu.com/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-us.temu.com/",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-eu.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-eu.temu.com/" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-eu.temu.com/",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller.temu.com/main/act/data-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller.temu.com/api/activity/data/goods/detail",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-us.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-us.temu.com/main/act/data-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-us.temu.com/api/activity/data/goods/detail",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-eu.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-eu.temu.com/main/act/data-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-eu.temu.com/api/activity/data/goods/detail",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller.temu.com/main/flux-analysis-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller.temu.com/api/seller/full/flow/analysis/",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-us.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-us.temu.com/main/flux-analysis-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-us.temu.com/api/seller/full/flow/analysis/",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-eu.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-eu.temu.com/main/flux-analysis-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-eu.temu.com/api/seller/full/flow/analysis/",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 3,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller.temu.com/main/mall-flux-analysis-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller.temu.com/api/seller/full/flow/analysis/mall",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 3,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-us.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-us.temu.com/main/mall-flux-analysis-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-us.temu.com/api/seller/full/flow/analysis/mall",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 3,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Origin", "operation": "set", "value": "https://agentseller-eu.temu.com" },
+        { "header": "Referer", "operation": "set", "value": "https://agentseller-eu.temu.com/main/mall-flux-analysis-full" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://agentseller-eu.temu.com/api/seller/full/flow/analysis/mall",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  }
+]

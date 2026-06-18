@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Temu Data Collector MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Temu采集验证</h1>
+        <div class="header-actions">
+          <button id="healthBtn" class="secondary" type="button">检测本地服务</button>
+          <button id="validationBtn" class="secondary" type="button">查看最近采集校验</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>采集范围</h2>
+        <label>
+          开始日期
+          <input id="startDate" type="date" />
+        </label>
+        <label>
+          结束日期
+          <input id="endDate" type="date" />
+        </label>
+      </section>
+
+      <section class="panel sales-panel">
+        <h2>销售管理</h2>
+        <label>
+          销售管理指定采集页数
+          <input id="maxPages" type="number" min="1" max="200" value="1" />
+        </label>
+        <div class="actions">
+          <button id="salesBtn" class="sales" type="button">销售管理：采集指定页数</button>
+          <button id="salesAllBtn" class="sales strong" type="button">销售管理：采集全部快照</button>
+        </div>
+      </section>
+
+      <section class="panel product-listing-panel">
+        <h2>商品列表</h2>
+        <p class="hint">先在 Temu 商品列表页选好筛选条件并点击页面查询；点下面按钮后，插件会自动点击页面的“下载查询结果”和“导出”，下载完成后保存到项目。</p>
+        <div class="actions">
+          <button id="productListingCollectBtn" class="listing collect" type="button">商品列表：自动下载并保存</button>
+        </div>
+      </section>
+
+      <section class="panel lifecycle-panel">
+        <h2>上新生命周期</h2>
+        <p class="hint">先打开上新生命周期页；插件会自动切到“已发布到站点”，尝试选择“已加入站点”，并优先切换为 100 条/页后保存全部链接数据。</p>
+        <label>
+          上新生命周期指定采集页数
+          <input id="newLifecycleMaxPages" type="number" min="1" max="200" value="1" />
+        </label>
+        <div class="actions">
+          <button id="newLifecycleCapturedBtn" class="lifecycle captured" type="button">上新生命周期：查看已捕获接口</button>
+          <button id="newLifecycleCollectBtn" class="lifecycle collect" type="button">上新生命周期：采集已发布站点全部链接</button>
+        </div>
+      </section>
+
+      <section class="panel activity-panel">
+        <h2>活动数据</h2>
+        <div class="row">
+          <label><input id="activityRegionGlobal" type="checkbox" checked /> GLOBAL</label>
+          <label><input id="activityRegionUs" type="checkbox" checked /> US</label>
+          <label><input id="activityRegionEu" type="checkbox" checked /> EU</label>
+        </div>
+        <div class="actions">
+          <button id="activityRangeBtn" class="activity range" type="button">活动数据：区间聚合采集</button>
+          <button id="activityDailyBtn" class="activity daily" type="button">活动数据：按日增量采集</button>
+        </div>
+      </section>
+
+      <section class="panel traffic-panel">
+        <h2>商品流量</h2>
+        <div class="row">
+          <label><input id="trafficRegionGlobal" type="checkbox" checked /> GLOBAL</label>
+          <label><input id="trafficRegionUs" type="checkbox" checked /> US</label>
+          <label><input id="trafficRegionEu" type="checkbox" checked /> EU</label>
+        </div>
+        <label>
+          商品流量列表采集页数（链接明细会自动翻页）
+          <input id="trafficMaxPages" type="number" min="1" max="200" value="1" />
+        </label>
+        <label>
+          SPU ID（多个用逗号或换行分隔；插件会自动查隐藏 goodsId）
+          <textarea id="trafficSpuIds" rows="3" placeholder="例如：561362926"></textarea>
+        </label>
+        <div class="actions">
+          <button id="productTrafficListBtn" class="traffic list" type="button">商品流量：采集列表原始数据</button>
+          <button id="productTrafficDetailBtn" class="traffic detail" type="button">商品流量：采集链接明细（自动翻页）</button>
+        </div>
+      </section>
+
+      <section class="panel store-panel">
+        <h2>店铺流量</h2>
+        <p class="hint">先在 Temu 店铺流量页面选好日期、切到 100 条/页并点击查询；当前 MVP 保存页面筛选后的表格明文。</p>
+        <div class="row">
+          <label><input id="storeRegionGlobal" type="checkbox" checked /> GLOBAL</label>
+          <label><input id="storeRegionUs" type="checkbox" checked /> US</label>
+          <label><input id="storeRegionEu" type="checkbox" checked /> EU</label>
+        </div>
+        <div class="actions">
+          <button id="storeTrafficCapturedBtn" class="store captured" type="button">店铺流量：查看已捕获接口</button>
+          <button id="storeTrafficCollectBtn" class="store collect" type="button">店铺流量：保存页面表格数据</button>
+        </div>
+      </section>
+
+      <section class="panel ad-panel">
+        <h2>推广数据</h2>
+        <p class="hint">推广数据仅保存接口返回，不做页面明文采集。店铺数据报表走每日趋势接口；商品数据报表会复用商品列表接口并自动翻页。</p>
+        <label>
+          单商品详情 SPU ID（可选；商品列表报表不用填写）
+          <textarea id="adPromotionSpuIds" rows="3" placeholder="例如：561362926"></textarea>
+        </label>
+        <div class="actions">
+          <button id="adPromotionCapturedBtn" class="ad captured" type="button">推广数据：查看已捕获接口</button>
+          <button id="adPromotionCollectBtn" class="ad collect" type="button">推广数据：采集店铺数据报表</button>
+          <button id="adPromotionGoodsCollectBtn" class="ad collect" type="button">推广数据：采集全域推广商品数据</button>
+          <button id="adPromotionGoodsBidCollectBtn" class="ad collect" type="button">推广数据：采集推广出价商品数据</button>
+        </div>
+      </section>
+
+      <pre id="status">打开已登录的 Temu 后台页面后再点击采集。</pre>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
